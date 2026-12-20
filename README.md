@@ -87,7 +87,17 @@ Além do roteiro base de análise de vulnerabilidades, este projeto aplica **dua
 3. **Cuidado importante:** abra o terminal **dentro da pasta do projeto** (`dio-agent`) e rode `hermes`. Se o terminal estiver em outro diretório, o harness não encontra o `AGENTS.md`, as skills nem a base de conhecimento.
 4. Converse normalmente usando os prompts de [`examples/sql-injection-lab/README.md`](examples/sql-injection-lab/README.md) ou [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md).
 
-> 💡 **Para evidências visuais (prints):** após rodar os prompts no seu terminal do Hermes, vale capturar prints da análise do `app_vulnerable.py`, da revalidação do `app_secure.py`, das perguntas de contexto no cenário do servidor Ubuntu e da comparação com um chat genérico.
+> 💡 **Sobre as imagens em [`docs/evidencias/`](docs/evidencias/README.md):** foram adicionados 4 **resumos visuais ilustrativos** em PNG (análise de `app_vulnerable.py`, revalidação de `app_secure.py`, cenário servidor Ubuntu e comparativo com chat genérico). Eles **não** são capturas reais do terminal do Hermes — se você rodar os prompts localmente no Hermes/VS Code, vale substituí-los pelos seus próprios prints.
+
+### Galeria de resumos visuais (ilustrativos)
+
+| Análise (`app_vulnerable.py`) | Revalidação (`app_secure.py`) |
+|-------------------------------|-------------------------------|
+| ![Análise app_vulnerable.py](docs/evidencias/01-analise-app-vulnerable.png) | ![Revalidação app_secure.py](docs/evidencias/02-validacao-app-secure.png) |
+
+| Servidor Ubuntu (contexto primeiro) | Chat genérico vs DIO Agent |
+|-------------------------------------|----------------------------|
+| ![Cenário servidor Ubuntu](docs/evidencias/03-cenario-servidor-ubuntu.png) | ![Comparativo chat vs agente](docs/evidencias/04-comparativo-chat-vs-agente.png) |
 
 ---
 
