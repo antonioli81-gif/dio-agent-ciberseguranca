@@ -87,17 +87,17 @@ Além do roteiro base de análise de vulnerabilidades, este projeto aplica **dua
 3. **Cuidado importante:** abra o terminal **dentro da pasta do projeto** (`dio-agent`) e rode `hermes`. Se o terminal estiver em outro diretório, o harness não encontra o `AGENTS.md`, as skills nem a base de conhecimento.
 4. Converse normalmente usando os prompts de [`examples/sql-injection-lab/README.md`](examples/sql-injection-lab/README.md) ou [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md).
 
-> 💡 **Sobre as imagens em [`docs/evidencias/`](docs/evidencias/README.md):** foram adicionados 4 **resumos visuais ilustrativos** em PNG (análise de `app_vulnerable.py`, revalidação de `app_secure.py`, cenário servidor Ubuntu e comparativo com chat genérico). Eles **não** são capturas reais do terminal do Hermes — se você rodar os prompts localmente no Hermes/VS Code, vale substituí-los pelos seus próprios prints.
+> 💡 **Evidências reais em [`docs/evidencias/`](docs/evidencias/README.md):** os 4 cards PNG abaixo foram gerados diretamente a partir de **execuções reais do Hermes Agent v1.0.7** (`upstage/solar-mini-4-5:free`) dentro da pasta `dio-agent`, com session IDs verificáveis e saída do teste [`validar_secure.py`](examples/sql-injection-lab/validar_secure.py) (13/13 PASS) criado pelo próprio Hermes.
 
-### Galeria de resumos visuais (ilustrativos)
+### Galeria de evidências reais (Hermes Agent v1.0.7)
 
 | Análise (`app_vulnerable.py`) | Revalidação (`app_secure.py`) |
 |-------------------------------|-------------------------------|
 | ![Análise app_vulnerable.py](docs/evidencias/01-analise-app-vulnerable.png) | ![Revalidação app_secure.py](docs/evidencias/02-validacao-app-secure.png) |
 
-| Servidor Ubuntu (contexto primeiro) | Chat genérico vs DIO Agent |
-|-------------------------------------|----------------------------|
-| ![Cenário servidor Ubuntu](docs/evidencias/03-cenario-servidor-ubuntu.png) | ![Comparativo chat vs agente](docs/evidencias/04-comparativo-chat-vs-agente.png) |
+| Servidor Ubuntu (contexto primeiro) | Sem regras vs DIO Agent |
+|-------------------------------------|-------------------------|
+| ![Cenário servidor Ubuntu](docs/evidencias/03-cenario-servidor-ubuntu.png) | ![Comparativo sem regras vs agente](docs/evidencias/04-comparativo-chat-vs-agente.png) |
 
 ---
 
