@@ -1,8 +1,10 @@
 # 🤖 DIO Agent
 
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
+> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me) — **evoluído com especialização em Cibersegurança Defensiva**.
 
 O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
+
+Neste repositório, o agente também foi **especializado como mentor de cibersegurança** apenas com arquivos Markdown (sem treinar nenhum modelo): antes de responder direto ou sugerir comandos, ele entende o contexto, avalia **impacto, probabilidade e severidade** e orienta correções defensivas.
 
 Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
 
@@ -47,6 +49,48 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 
 ---
 
+## 🛡️ Especialização em Cibersegurança (Desafio DIO)
+
+### Por que especializar o agente?
+
+Um assistente genérico costuma responder rápido demais — despejando comandos de servidor ou correções soltas sem perguntar o ambiente, o risco ou o objetivo. A especialização transforma o DIO Agent em um **mentor de cibersegurança defensiva** que:
+
+- **Pergunta o contexto antes de agir** (especialmente em cenários de servidor/infraestrutura).
+- **Respeita escopo autorizado e ética** (sem exploits ofensivos prontos; foco total em defesa e estudo).
+- **Avalia risco com critério consistente** usando tríade CIA, impacto, probabilidade e severidade.
+- **Revalida a correção** depois que o estudante ajusta o código ou a configuração.
+
+### O que foi criado ou alterado
+
+| Ação | Arquivo / Pasta | Papel |
+|------|-----------------|-------|
+| Criado | [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) | Roteiro passo a passo de análise defensiva com regras, formato padronizado e revisão DevSecOps |
+| Criado | [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md) | Explicação da skill para pessoas, com prompts de teste |
+| Criado | [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) | Base de conhecimento: vulnerabilidade, ameaça, risco, tríade CIA, matriz de severidade e boas práticas |
+| Alterado | [`agent/persona.md`](agent/persona.md) | Adicionada a seção de mentalidade de cibersegurança defensiva |
+| Alterado | [`AGENTS.md`](AGENTS.md) | Registrados `security-basics.md`, a skill `vulnerability-analysis` e a regra de escopo autorizado |
+| Criado | [`examples/sql-injection-lab/`](examples/sql-injection-lab/) | Laboratório local antes/depois: `app_vulnerable.py`, `app_secure.py` e `README.md` |
+| Criado | [`docs/evidencias/`](docs/evidencias/) | Análises padronizadas (SQLi antes/depois, cenário Ubuntu, comparativo e cenário extra de configuração) |
+| Alterado | [`README.md`](README.md) | Documentação da especialização, melhoria escolhida, uso no harness e tabela de skills |
+
+### Melhoria escolhida
+
+Além do roteiro base de análise de vulnerabilidades, este projeto aplica **duas evoluções integradas**:
+
+1. **Formato padronizado de relatório:** toda análise concluída segue exatamente os mesmos campos (Cenário, Causa raiz, Tríade CIA, Referências CWE/OWASP/MITRE ATT&CK, Impacto, Probabilidade, Severidade e Status), permitindo comparar casos diferentes lado a lado — como mostrado na tabela de [`docs/evidencias/05-cenario-extra-configuracao-insegura.md`](docs/evidencias/05-cenario-extra-configuracao-insegura.md).
+2. **Prevenção no fluxo DevSecOps:** cada relatório inclui recomendações práticas do que verificar em code review, testes e CI/CD antes de levar uma alteração para produção.
+
+### Como rodar no harness (ex.: Hermes no VS Code)
+
+1. Instale um harness compatível com `AGENTS.md` (por exemplo, o **Hermes**, pela documentação oficial: https://hermes-agent.nousresearch.com/docs).
+2. Clone este repositório (ou baixe o ZIP) e **abra a pasta do projeto** (a que contém `AGENTS.md`).
+3. **Cuidado importante:** abra o terminal **dentro da pasta do projeto** (`dio-agent`) e rode `hermes`. Se o terminal estiver em outro diretório, o harness não encontra o `AGENTS.md`, as skills nem a base de conhecimento.
+4. Converse normalmente usando os prompts de [`examples/sql-injection-lab/README.md`](examples/sql-injection-lab/README.md) ou [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md).
+
+> 💡 **Para evidências visuais (prints):** após rodar os prompts no seu terminal do Hermes, vale capturar prints da análise do `app_vulnerable.py`, da revalidação do `app_secure.py`, das perguntas de contexto no cenário do servidor Ubuntu e da comparação com um chat genérico.
+
+---
+
 ## 🧩 As skills do agente
 
 | Skill | Para que serve | Experimente pedir |
@@ -57,6 +101,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Analisa falhas de forma defensiva com impacto, probabilidade, severidade e revisão DevSecOps | "Analise este app.py de laboratório e avalie o risco." |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -103,6 +148,15 @@ Quero escolher meu próximo passo na Carreira AI Builder.
 - Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
 ```
 
+**🛡️ Análise de vulnerabilidades**
+
+```
+Quero fazer uma análise de segurança defensiva em um código ou cenário de laboratório.
+- Ambiente / ativo: [ex: examples/sql-injection-lab/app_vulnerable.py ou servidor Ubuntu de lab]
+- Exposição: [ex: local/isolado ou exposto na internet]
+- Meu objetivo: [ex: encontrar falhas, avaliar severidade, revisar antes de produção ou validar correção]
+```
+
 ---
 
 ## 🔄 Mantenha o DIO Agent atualizado
@@ -119,12 +173,16 @@ dio-agent/
 ├── AGENTS.md                Definição do agente (lida pelo harness)
 ├── CLAUDE.md                Atalho para o Claude Code
 ├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   ├── persona.md           A personalidade e o tom do agente (+ mentalidade defensiva)
+│   └── knowledge/           Base de conhecimento (DIO + fundamentos de cibersegurança)
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+│   └── vulnerability-analysis/  Skill de análise defensiva (SKILL.md + README.md)
+├── examples/
+│   └── sql-injection-lab/   Laboratório local de SQL Injection (antes e depois)
 └── docs/
     ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
+    ├── youcom-mcp.md        Como conectar a busca do You.com
+    └── evidencias/          Relatórios padronizados e comparativos de teste
 ```
 
 ---
